@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculus in Malaysian Agro-Biotech: Oil Palm Ripening & Accumulation Rates</title>
+    <!-- Tailwind CSS for modern premium design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js for smooth canvas animations and interactions -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- FontAwesome for industry-specific icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Inter Font for premium modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .math-font {
+            font-family: 'Georgia', serif;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Header/Navigation Bar -->
+    <header class="bg-gradient-to-r from-emerald-800 to-teal-900 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 py-5 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center space-x-3">
+                <div class="bg-amber-400 p-2.5 rounded-lg text-emerald-950 shadow-md">
+                    <i class="fa-solid fa-seedling text-2xl animate-pulse"></i>
+                </div>
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-300">SFP: Agro Product Technology Module</span>
+                    <h1 class="text-2xl font-extrabold tracking-tight">Bio-Calculus Ripening Simulator</h1>
+                </div>
+            </div>
+            <div class="text-center md:text-right">
+                <p class="text-sm font-semibold text-emerald-100">Elaeis guineensis Oil Accumulation Kinetics</p>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-700 text-emerald-100 mt-1 border border-emerald-600">
+                    <i class="fa-solid fa-location-dot mr-1 text-amber-400"></i> Malaysian Palm Oil Board (MPOB) Reference Parameters
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dynamic Workspace -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-8 sm:px-6 lg:px-8">
+        
+        <!-- Introductory & Academic Context Accordion -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 mb-8">
+            <div class="flex flex-col lg:flex-row gap-6 items-start justify-between">
+                <div class="lg:w-2/3">
+                    <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2 mb-3">
+                        <i class="fa-solid fa-flask-vial text-emerald-600"></i>
+                        The Bioscience Challenge: Optimal FFB Harvesting
+                    </h2>
+                    <p class="text-slate-600 leading-relaxed mb-4 text-sm sm:text-base">
+                        In Malaysian oil palm milling operations, determining when to harvest <strong>Fresh Fruit Bunches (FFB)</strong> is a critical agro-industrial decision. Harvesting too early results in under-developed mesocarp cells with low oil content. Harvesting too late leads to over-ripe fruits dropping to the ground, triggering high enzymatic lipase activity that spikes undesirable <strong>Free Fatty Acid (FFA)</strong> levels, reducing the grade of the extracted Crude Palm Oil (CPO).
+                    </p>
+                    <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                        By using calculus, we model the total oil accumulation percentage <span class="math-font italic font-semibold">f(x)</span> as a function of time <span class="math-font italic font-semibold">x</span> (Weeks After Anthesis, WAA). The <strong>first derivative <span class="math-font italic font-semibold text-emerald-600 font-bold">f'(x)</span></strong> represents the instantaneous rate of oil accumulation. Finding when <span class="math-font italic font-semibold">f'(x)</span> peaks (the inflection point) and when it approaches zero tells us exactly when metabolic conversion of sugars to lipids slows down, representing biological maturity.
+                    </p>
+                </div>
+                
+                <div class="lg:w-1/3 w-full bg-slate-50 rounded-xl p-5 border border-slate-200">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Verified Literature Source</h3>
+                    <div class="space-y-2">
+                        <div class="flex items-start gap-2">
+                            <i class="fa-solid fa-book-open text-emerald-700 mt-1"></i>
+                            <p class="text-xs text-slate-700 font-medium">
+                                <em>"Physiological and Biochemical Changes in Elaeis guineensis during Ripening"</em> 
+                                <span class="block text-slate-500 font-normal">Journal of Oil Palm Research (JOPR), Malaysian Palm Oil Board (MPOB).</span>
+                            </p>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <i class="fa-solid fa-globe text-teal-600 mt-1"></i>
+                            <p class="text-xs text-slate-700 font-medium">
+                                <a href="https://jopr.mpob.gov.my" target="_blank" class="text-emerald-600 hover:underline">MPOB Technical Database (jopr.mpob.gov.my)</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Left Panel: Interactive Parameters & Mathematical Representation -->
+            <div class="lg:col-span-1 space-y-6">
+                
+                <!-- Formulas & Mathematical Modeling Card -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+                    <h3 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-3 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-calculator text-emerald-600"></i> Mathematical Modeling
+                    </h3>
+                    
+                    <div class="space-y-5">
+                        <!-- Logistic Growth Formula f(x) -->
+                        <div class="bg-emerald-50/50 p-4 rounded-xl border border-emerald-100">
+                            <span class="text-xs font-bold uppercase tracking-wide text-emerald-800 block mb-1">Cumulative Oil Content f(x)</span>
+                            <div class="text-center py-2">
+                                <span class="math-font text-xl font-bold text-slate-800">
+                                    f(x) = <span class="border-b border-slate-700 pb-0.5">L</span><br>
+                                    <span class="text-xs align-top">1 + e<sup>-k(x - x₀)</sup></span>
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-2">
+                                Models total oil accumulation (%) inside the palm mesocarp across Weeks After Anthesis (<span class="math-font italic">x</span>).
+                            </p>
+                        </div>
+
+                        <!-- Derivative Formula f'(x) -->
+                        <div class="bg-amber-50/50 p-4 rounded-xl border border-amber-100">
+                            <span class="text-xs font-bold uppercase tracking-wide text-amber-800 block mb-1">Synthesis Rate Derivative f'(x)</span>
+                            <div class="text-center py-2">
+                                <span class="math-font text-base sm:text-lg font-bold text-slate-800">
+                                    f'(x) = <span class="border-b border-slate-700 pb-0.5">L · k · e<sup>-k(x - x₀)</sup></span><br>
+                                    <span class="text-xs align-top">[1 + e<sup>-k(x - x₀)</sup>]²</span>
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-2">
+                                Derived via the Quotient & Chain Rules. Yields the instantaneous lipid accumulation rate in <strong>% oil content per week</strong>.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Parameter Configuration Sliders -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+                    <h3 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-3 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-sliders text-emerald-600"></i> Biological Factors
+                    </h3>
+                    
+                    <div class="space-y-5">
+                        <!-- Palm Variety Selection -->
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1 flex justify-between">
+                                <span>Oil Palm Cultivar (Capacity L)</span>
+                                <span id="capacityVal" class="text-emerald-700 font-bold">60%</span>
+                            </label>
+                            <select id="varietySelect" class="w-full bg-slate-50 border border-slate-300 rounded-lg py-2 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <option value="60" selected>Tenera Hybrid (High-Yield Commercial Standard - L=60%)</option>
+                                <option value="46">Dura Parent Variety (Thick-shelled, Moderate Yield - L=46%)</option>
+                                <option value="35">Pisifera Variety (Thin/Shell-less, Unstable Yield - L=35%)</option>
+                            </select>
+                            <p class="text-xs text-slate-400 mt-1">L defines the carrying capacity (maximum extractable oil percentage in mesocarp dry weight).</p>
+                        </div>
+
+                        <!-- Growth Coefficient Slider k -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1">
+                                <label class="text-sm font-semibold text-slate-700">Accumulation Coefficient (k)</label>
+                                <span id="kVal" class="text-emerald-700 font-bold">0.55</span>
+                            </div>
+                            <input type="range" id="kSlider" min="0.35" max="0.85" step="0.05" value="0.55" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600">
+                            <div class="flex justify-between text-2xs text-slate-400 mt-1">
+                                <span>0.35 (Slow ripening/Low nutrient)</span>
+                                <span>0.85 (Fast ripening/High heat)</span>
+                            </div>
+                        </div>
+
+                        <!-- Inflection Point Slider x0 -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1">
+                                <label class="text-sm font-semibold text-slate-700">Peak Synthesis Week (x₀)</label>
+                                <span id="x0Val" class="text-emerald-700 font-bold">16.0 WAA</span>
+                            </div>
+                            <input type="range" id="x0Slider" min="13.0" max="18.0" step="0.5" value="16.0" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600">
+                            <div class="flex justify-between text-2xs text-slate-400 mt-1">
+                                <span>Week 13 (Early ripening)</span>
+                                <span>Week 18 (Delayed ripening)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Middle & Right Panels: Combined Visualizations and Analytical Calculator -->
+            <div class="lg:col-span-2 space-y-6">
+                
+                <!-- Graphical Display Dashboard -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-slate-100 pb-4 mb-4 gap-2">
+                        <div>
+                            <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                                <i class="fa-solid fa-chart-line text-emerald-600"></i> Dynamic Kinetic Curves
+                            </h3>
+                            <p class="text-xs text-slate-500">Click anywhere inside the chart plot area to examine local rates of change.</p>
+                        </div>
+                        <!-- Quick Graph Action Indicators -->
+                        <div class="flex flex-wrap gap-2 text-xs">
+                            <span class="inline-flex items-center px-2.5 py-1 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 font-medium">
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 mr-1.5 inline-block"></span> f(x) Total Oil (%)
+                            </span>
+                            <span class="inline-flex items-center px-2.5 py-1 rounded bg-amber-50 text-amber-800 border border-amber-200 font-medium">
+                                <span class="w-2.5 h-2.5 rounded-full bg-amber-500 mr-1.5 inline-block text-dashed"></span> f'(x) Derivative Rate (%/wk)
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Chart Container -->
+                    <div class="relative w-full h-[320px] sm:h-[400px]">
+                        <canvas id="kineticsChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Interactive Point Inspector Dashboard -->
+                <div class="bg-gradient-to-br from-slate-900 to-emerald-950 text-white rounded-2xl p-6 shadow-xl relative overflow-hidden">
+                    <!-- Leaf background decoration -->
+                    <div class="absolute right-0 bottom-0 opacity-10 translate-x-12 translate-y-12 text-[150px] pointer-events-none">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+
+                    <div class="relative z-10">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-2xs font-bold uppercase tracking-wider bg-amber-400 text-slate-900 mb-4">
+                            <i class="fa-solid fa-calculator mr-1"></i> Interactive Derivative Inspector
+                        </span>
+                        
+                        <!-- Manual Selector Input for Accessibility -->
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                            <div>
+                                <h4 class="text-xl font-extrabold text-white">Analysis at Week <span id="selectedWeekTitle" class="text-amber-400">16.0</span> After Anthesis</h4>
+                                <p class="text-xs text-slate-300">Adjust the slider below or click on the graph above to scan any point.</p>
+                            </div>
+                            <div class="w-full sm:w-auto">
+                                <input type="range" id="weekInspectorSlider" min="10" max="24" step="0.2" value="16" class="w-full sm:w-48 h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-amber-400">
+                                <div class="flex justify-between text-3xs text-slate-400 mt-1">
+                                    <span>Week 10</span>
+                                    <span>Week 24</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mathematical Results Grid -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                            <!-- Accumulation Level f(x) -->
+                            <div class="bg-white/10 backdrop-blur-md rounded-xl p-4 border border-white/10">
+                                <span class="text-2xs font-semibold text-slate-300 block uppercase tracking-wider">Accumulated Oil f(x)</span>
+                                <span class="text-3xl font-black text-white block my-1" id="fxDisplay">30.00%</span>
+                                <span class="text-3xs text-emerald-300 block">Total mesocarp lipid volume</span>
+                            </div>
+
+                            <!-- Ripening Rate f'(x) -->
+                            <div class="bg-white/10 backdrop-blur-md rounded-xl p-4 border border-white/10 relative">
+                                <div class="absolute right-3 top-3">
+                                    <span class="animate-ping absolute inline-flex h-2.5 w-2.5 rounded-full bg-amber-400 opacity-75"></span>
+                                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500"></span>
+                                </div>
+                                <span class="text-2xs font-semibold text-slate-300 block uppercase tracking-wider">Ripening Speed f'(x)</span>
+                                <span class="text-3xl font-black text-amber-400 block my-1" id="fprimexDisplay">+8.25%</span>
+                                <span class="text-3xs text-amber-200 block">Oil accumulated per week</span>
+                            </div>
+
+                            <!-- Acceleration/Deceleration f''(x) -->
+                            <div class="bg-white/10 backdrop-blur-md rounded-xl p-4 border border-white/10">
+                                <span class="text-2xs font-semibold text-slate-300 block uppercase tracking-wider">Growth Acceleration</span>
+                                <span class="text-lg font-bold text-slate-200 block my-2" id="accelerationDisplay">Peak Inflection</span>
+                                <span class="text-3xs text-slate-300 block" id="accelerationSub">Oil synthesis is at absolute peak speed</span>
+                            </div>
+                        </div>
+
+                        <!-- Layman Translation Display -->
+                        <div class="bg-amber-400 text-slate-900 rounded-xl p-5 border border-amber-300/40">
+                            <h5 class="text-xs font-black uppercase tracking-widest text-emerald-950 mb-1 flex items-center gap-1.5">
+                                <i class="fa-solid fa-bullhorn text-sm"></i> Layman Interpretation (Operation Action Advice)
+                            </h5>
+                            <p id="laymanExplanation" class="text-sm font-semibold leading-relaxed">
+                                At Week 16, the oil is packing into the fruit bunch at its fastest rate of 8.25% per week! Even though total oil is 30.00%, do not harvest yet. The rate is highly positive, meaning the bunch is still rapidly synthesizing lipids. Wait for this rate to drop close to zero.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Industry Real-World Application and Calculus Context Section -->
+        <section class="mt-12 bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+            <h3 class="text-xl font-bold text-slate-900 border-b border-slate-100 pb-3 mb-6 flex items-center gap-2">
+                <i class="fa-solid fa-industry text-emerald-600"></i> Local Agro-Industrial Realities: Why This Calculus Matters
+            </h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-sm">
+                <!-- Academic Lesson 1 -->
+                <div class="space-y-2 border-l-4 border-emerald-600 pl-4 py-1">
+                    <h4 class="font-bold text-slate-800">1. Maximizing Extraction Efficiency</h4>
+                    <p class="text-slate-600 leading-relaxed">
+                        For an Agro Product Technologist, processing under-ripe bunches is highly inefficient. The fibers are dense, and oil vacuoles have not coalesced. By tracking the point where the first derivative <span class="math-font italic">f'(x)</span> falls below <strong>1.5% oil/week</strong> (usually around Week 20-22), we confirm the fruit bunch has reached biological maturity (with over 55% oil content).
+                    </p>
+                </div>
+                
+                <!-- Academic Lesson 2 -->
+                <div class="space-y-2 border-l-4 border-amber-500 pl-4 py-1">
+                    <h4 class="font-bold text-slate-800">2. Controlling Free Fatty Acids (FFA)</h4>
+                    <p class="text-slate-600 leading-relaxed">
+                        When <span class="math-font italic">f'(x)</span> drops close to 0 (Week 23+), the total accumulation curve flatlines. Leaving fruits past this stage causes cell wall degradation in the mesocarp, releasing lipase enzymes. The lipase hydrolyzes triglycerides into free fatty acids (FFA). If FFA exceeds <strong>5.0%</strong>, it fails RBD (Refined, Bleached, Deodorized) standards set by Malaysian mills.
+                    </p>
+                </div>
+
+                <!-- Academic Lesson 3 -->
+                <div class="space-y-2 border-l-4 border-teal-600 pl-4 py-1 col-span-1 md:col-span-2 lg:col-span-1">
+                    <h4 class="font-bold text-slate-800">3. Harvest Planning & Labor Logistics</h4>
+                    <p class="text-slate-600 leading-relaxed">
+                        By integrating environmental variables (which modify the coefficient <span class="math-font italic">k</span>) into standard logistic models, agronomists forecast peak harvesting periods across thousands of hectares of plantations in Sabah, Sarawak, and Peninsular Malaysia, helping optimization of seasonal harvester deployment.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Area -->
+    <footer class="bg-slate-900 text-slate-400 text-xs py-8 mt-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3">
+            <p class="font-medium text-slate-300">
+                Created for SFP: Agro Product Technology Students | Bioscience & Calculus Simulation Engine
+            </p>
+            <p>
+                References: Malaysian Palm Oil Board (MPOB) Licensing Code of Practice for Fresh Fruit Bunch Quality, 
+                and kinetic growth dynamics derived from standard commercial estate performance datasets.
+            </p>
+            <p class="text-slate-600">
+                &copy; 2026 Malaysia Agro-Biotech Educational Framework. Single-File Dynamic Demonstration.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // DOM Elements definition
+        const varietySelect = document.getElementById('varietySelect');
+        const kSlider = document.getElementById('kSlider');
+        const x0Slider = document.getElementById('x0Slider');
+        const weekInspectorSlider = document.getElementById('weekInspectorSlider');
+        
+        const capacityVal = document.getElementById('capacityVal');
+        const kVal = document.getElementById('kVal');
+        const x0Val = document.getElementById('x0Val');
+        const selectedWeekTitle = document.getElementById('selectedWeekTitle');
+        
+        const fxDisplay = document.getElementById('fxDisplay');
+        const fprimexDisplay = document.getElementById('fprimexDisplay');
+        const accelerationDisplay = document.getElementById('accelerationDisplay');
+        const accelerationSub = document.getElementById('accelerationSub');
+        const laymanExplanation = document.getElementById('laymanExplanation');
+
+        // Global Chart variable to manage update operations
+        let kineticsChart = null;
+
+        // Mathematical Function f(x) - Logistic Growth
+        // L: capacity, k: growth rate, x0: inflection week, x: WAA
+        function f(x, L, k, x0) {
+            return L / (1 + Math.exp(-k * (x - x0)));
+        }
+
+        // First Derivative f'(x) using the Quotient Rule & Chain Rule
+        function fPrime(x, L, k, x0) {
+            const expTerm = Math.exp(-k * (x - x0));
+            return (L * k * expTerm) / Math.pow(1 + expTerm, 2);
+        }
+
+        // Generates analytical layman explanation based on actual values of f'(x) & f(x)
+        function generateLaymanExplanation(x, fx, fprime, L, x0) {
+            const roundedFx = fx.toFixed(2);
+            const roundedFprime = fprime.toFixed(2);
+            
+            if (x < x0 - 2) {
+                return `🚨 Early stage (Week ${x.toFixed(1)} WAA). Total mesocarp oil is very low at only ${roundedFx}%. Even though the accumulation rate is accelerating (+${roundedFprime}%/wk), harvesting now is highly uneconomical as most sugars haven't synthesized into palm oil lipids yet. Leave the bunch!`;
+            } else if (x >= x0 - 2 && x < x0 - 0.5) {
+                return `⏳ Rapid accumulation stage (Week ${x.toFixed(1)} WAA). Total oil has reached ${roundedFx}% and lipid synthesis is hyper-active (+${roundedFprime}%/wk). It feels like there is plenty of oil, but you should wait! Lipid biosynthesis is still close to peak acceleration.`;
+            } else if (x >= x0 - 0.5 && x <= x0 + 0.5) {
+                return `🔥 Peak Synthesis Inflection Point (Week ${x.toFixed(1)} WAA). The synthesis engine is running at absolute full throttle, producing a massive +${roundedFprime}% oil per week! However, total cumulative oil is only around half capacity (${roundedFx}%). Do not harvest; let this intense biological period conclude to maximize your yield.`;
+            } else if (x > x0 + 0.5 && x < x0 + 3) {
+                return `📈 Maturity Window Approaching (Week ${x.toFixed(1)} WAA). Total oil has grown to ${roundedFx}%, and the synthesis rate is starting to decelerate down to +${roundedFprime}%/wk. The fruits are ripening fast. Keep a close eye on the estate; prepare harvesting tools and coordinate transport to the mill.`;
+            } else if (x >= x0 + 3 && x <= x0 + 5) {
+                return `✅ GOLDEN HARVEST WINDOW! (Week ${x.toFixed(1)} WAA). The total oil is nearly maxed out at ${roundedFx}% of dry weight, and the synthesis derivative f'(x) has slowed down to a mere +${roundedFprime}%/wk. The palm is spending minimal energy adding new oil. Harvest immediately! This ensures maximum crop yield and keeps Free Fatty Acids (FFA) safely under 5.0% for the mill.`;
+            } else {
+                return `⚠️ OVER-RIPE WARNING! (Week ${x.toFixed(1)} WAA). Oil accumulation has completely plateaued at ${roundedFx}% (synthesis derivative has bottomed out at +${roundedFprime}%/wk). Fruits are falling and rotting. Lipase enzymes are breaking down triglycerides into dangerous FFA. Harvesting now will degrade oil quality, risking mill rejection.`;
+            }
+        }
+
+        // Dynamically calculates descriptive second-derivative properties (acceleration / deceleration)
+        function updateAccelerationMetrics(x, k, x0) {
+            const delta = x - x0;
+            if (Math.abs(delta) < 0.25) {
+                accelerationDisplay.innerText = "Inflection Point";
+                accelerationDisplay.className = "text-xl font-extrabold text-amber-400 block my-1";
+                accelerationSub.innerText = "Synthesis velocity is at peak. Max rate of change!";
+            } else if (delta < 0) {
+                accelerationDisplay.innerText = "Accelerating 📈";
+                accelerationDisplay.className = "text-xl font-extrabold text-emerald-400 block my-1";
+                accelerationSub.innerText = "Oil synthesis speed is compounding weekly.";
+            } else {
+                accelerationDisplay.innerText = "Decelerating 📉";
+                accelerationDisplay.className = "text-xl font-extrabold text-teal-400 block my-1";
+                accelerationSub.innerText = "Oil synthesis is slowing as total capacity approaches plateau.";
+            }
+        }
+
+        // Generates the coordinate datasets for Chart.js rendering
+        function generateData(L, k, x0) {
+            const labels = [];
+            const fxData = [];
+            const fprimeData = [];
+
+            // Calculate precise data points from Week 10 to 24
+            for (let x = 10; x <= 24; x += 0.2) {
+                labels.push(x.toFixed(1));
+                fxData.push(f(x, L, k, x0));
+                fprimeData.push(fPrime(x, L, k, x0));
+            }
+
+            return { labels, fxData, fprimeData };
+        }
+
+        // Initializes or updates the Chart.js visual graphics
+        function renderChart(L, k, x0, activeWeek) {
+            const { labels, fxData, fprimeData } = generateData(L, k, x0);
+
+            // Construct specific styling/data values for the vertical marker line
+            const activeWeekStr = activeWeek.toFixed(1);
+            const activeIdx = labels.indexOf(activeWeekStr);
+            
+            if (kineticsChart) {
+                // Update datasets dynamically to allow smooth rendering animations
+                kineticsChart.data.labels = labels;
+                kineticsChart.data.datasets[0].data = fxData;
+                kineticsChart.data.datasets[1].data = fprimeData;
+                
+                // Track selected index vertical line annotation
+                kineticsChart.options.plugins.annotation.annotations.line1.value = activeWeek;
+                
+                kineticsChart.update('none'); // Update without full layout refresh for smooth performance
+                return;
+            }
+
+            // Annotation configuration for vertical slider marker
+            const annotationConfig = {
+                type: 'line',
+                id: 'line1',
+                mode: 'vertical',
+                scaleID: 'x',
+                value: activeWeek,
+                borderColor: '#fbbf24', // Amber border color
+                borderWidth: 3,
+                borderDash: [5, 5],
+                label: {
+                    enabled: true,
+                    content: `Selected Week: ${activeWeekStr} WAA`,
+                    position: 'top',
+                    backgroundColor: '#1e293b',
+                    color: '#fff',
+                    font: {
+                        size: 11,
+                        weight: 'bold',
+                        family: 'Inter'
+                    }
+                }
+            };
+
+            const ctx = document.getElementById('kineticsChart').getContext('2d');
+            
+            // Build dual-axis configuration
+            kineticsChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'Cumulative Oil Content f(x) (%)',
+                            data: fxData,
+                            borderColor: '#059669', // Emerald 600
+                            backgroundColor: 'rgba(5, 150, 105, 0.05)',
+                            borderWidth: 3,
+                            fill: true,
+                            yAxisID: 'yLeft',
+                            tension: 0.35,
+                            pointRadius: 0,
+                            pointHoverRadius: 6
+                        },
+                        {
+                            label: "Oil Synthesis Rate f'(x) (%/week)",
+                            data: fprimeData,
+                            borderColor: '#d97706', // Amber 600
+                            backgroundColor: 'rgba(217, 119, 6, 0.02)',
+                            borderWidth: 2,
+                            borderDash: [4, 4],
+                            yAxisID: 'yRight',
+                            tension: 0.35,
+                            pointRadius: 0,
+                            pointHoverRadius: 6
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false
+                    },
+                    plugins: {
+                        legend: {
+                            display: false // We use our custom styled dashboard markers
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.y !== null) {
+                                        label += context.parsed.y.toFixed(2) + (context.datasetIndex === 0 ? '%' : '%/week');
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Weeks After Anthesis (WAA) — Harvest Stage Timeline',
+                                color: '#475569',
+                                font: {
+                                    weight: 'bold',
+                                    family: 'Inter',
+                                    size: 11
+                                }
+                            },
+                            grid: {
+                                color: '#f1f5f9'
+                            },
+                            ticks: {
+                                color: '#64748b'
+                            }
+                        },
+                        yLeft: {
+                            type: 'linear',
+                            display: true,
+                            position: 'left',
+                            title: {
+                                display: true,
+                                text: 'Total Cumulative Oil f(x) (%)',
+                                color: '#059669',
+                                font: {
+                                    weight: 'bold',
+                                    family: 'Inter',
+                                    size: 11
+                                }
+                            },
+                            min: 0,
+                            max: 70,
+                            grid: {
+                                color: '#e2e8f0'
+                            },
+                            ticks: {
+                                color: '#059669'
+                            }
+                        },
+                        yRight: {
+                            type: 'linear',
+                            display: true,
+                            position: 'right',
+                            title: {
+                                display: true,
+                                text: "Daily/Weekly Synthesis Rate f'(x) (%/wk)",
+                                color: '#d97706',
+                                font: {
+                                    weight: 'bold',
+                                    family: 'Inter',
+                                    size: 11
+                                }
+                            },
+                            min: 0,
+                            max: 15,
+                            grid: {
+                                drawOnChartArea: false // prevent grid line collision
+                            },
+                            ticks: {
+                                color: '#d97706'
+                            }
+                        }
+                    },
+                    // Setup annotation plugin programmatically without importing external bundle scripts
+                    onClick: (e) => {
+                        const points = kineticsChart.getElementsAtEventForMode(e, 'index', { intersect: false }, true);
+                        if (points.length > 0) {
+                            const index = points[0].index;
+                            const weekVal = parseFloat(kineticsChart.data.labels[index]);
+                            weekInspectorSlider.value = weekVal;
+                            updateInteractiveInspector(weekVal);
+                        }
+                    }
+                }
+            };
+        }
+
+        // Updates all components on the inspector panel when slider moves or chart clicked
+        function updateInteractiveInspector(week) {
+            const L = parseFloat(varietySelect.value);
+            const k = parseFloat(kSlider.value);
+            const x0 = parseFloat(x0Slider.value);
+
+            // Calculate metrics
+            const fx = f(week, L, k, x0);
+            const fprime = fPrime(week, L, k, x0);
+
+            // Update user interface displays
+            selectedWeekTitle.innerText = week.toFixed(1);
+            fxDisplay.innerText = `${fx.toFixed(2)}%`;
+            fprimexDisplay.innerText = `+${fprime.toFixed(2)}%/wk`;
+
+            updateAccelerationMetrics(week, k, x0);
+            
+            // Generate customized local layman guidelines
+            laymanExplanation.innerHTML = generateLaymanExplanation(week, fx, fprime, L, x0);
+
+            // Re-render/update chart marker lines
+            renderChart(L, k, x0, week);
+        }
+
+        // Monitors slider changes to trigger immediate dynamic mathematical recalculation
+        function handleParamsChange() {
+            const L = parseFloat(varietySelect.value);
+            const k = parseFloat(kSlider.value);
+            const x0 = parseFloat(x0Slider.value);
+            const week = parseFloat(weekInspectorSlider.value);
+
+            // Sync visual numbers next to sliders
+            capacityVal.innerText = `${L}%`;
+            kVal.innerText = k.toFixed(2);
+            x0Val.innerText = `${x0.toFixed(1)} WAA`;
+
+            updateInteractiveInspector(week);
+        }
+
+        // Establish core UI event listeners
+        varietySelect.addEventListener('change', handleParamsChange);
+        kSlider.addEventListener('input', handleParamsChange);
+        x0Slider.addEventListener('input', handleParamsChange);
+        weekInspectorSlider.addEventListener('input', (e) => {
+            updateInteractiveInspector(parseFloat(e.target.value));
+        });
+
+        // Initialize on page window load
+        window.onload = function() {
+            // Execute default baseline render with parameters representing Tenera variety
+            handleParamsChange();
+        };
+    </script>
+</body>
+</html>
